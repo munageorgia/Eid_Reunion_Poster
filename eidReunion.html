@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNA Eid Reunion - Sponsorship</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cinzel:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --teal: #0D7377;
+    --teal-light: #14BDBD;
+    --teal-dark: #074246;
+    --cream: #FAF6EE;
+    --deep: #0A1628;
+    --white: #fff;
+  }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 680px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 60px rgba(201,168,76,0.3), 0 0 120px rgba(13,115,119,0.2);
+  }
+
+  /* Geometric background pattern */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 10%, rgba(13,115,119,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(201,168,76,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 10%, rgba(201,168,76,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Islamic geometric pattern overlay */
+  .geo-overlay {
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    opacity: 0.04;
+    background-image: 
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: relative;
+    z-index: 1;
+    padding: 36px 40px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(13,115,119,0.3) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .bismillah {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    opacity: 0.9;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    border: 1px solid var(--teal-light);
+    color: var(--teal-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .event-title {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.3);
+  }
+
+  .event-title span {
+    color: var(--gold);
+  }
+
+  .event-details {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .detail-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    background: rgba(201,168,76,0.07);
+  }
+
+  .detail-pill:first-child { border-right: none; }
+  .detail-pill:last-child { border-left: none; }
+
+  .detail-pill .icon {
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  /* ===== SPONSORSHIP SECTION ===== */
+  .section-label {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 28px 40px 12px;
+  }
+
+  .section-label h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-label .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .section-label .divider::before,
+  .section-label .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+    max-width: 140px;
+  }
+
+  .section-label .divider::after {
+    background: linear-gradient(270deg, transparent, var(--gold));
+  }
+
+  .diamond-ornament {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ===== TIERS ===== */
+  .tiers {
+    position: relative;
+    z-index: 1;
+    padding: 16px 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tier {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .tier:hover {
+    transform: translateX(4px);
+    box-shadow: -4px 0 20px rgba(201,168,76,0.2);
+  }
+
+  .tier:nth-child(1) { animation-delay: 0.1s; }
+  .tier:nth-child(2) { animation-delay: 0.2s; }
+  .tier:nth-child(3) { animation-delay: 0.3s; }
+  .tier:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tier-icon-col {
+    width: 72px;
+    min-width: 72px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-direction: column;
+  }
+
+  .tier-content {
+    flex: 1;
+    padding: 14px 18px;
+  }
+
+  .tier-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .tier-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .tier-price {
+    padding: 0 24px 0 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  /* Platinum */
+  .tier-platinum {
+    background: linear-gradient(135deg, rgba(180,200,230,0.12) 0%, rgba(100,140,200,0.05) 100%);
+    border-color: rgba(180,210,255,0.25);
+  }
+  .tier-platinum .tier-icon-col {
+    background: linear-gradient(180deg, rgba(160,190,230,0.2) 0%, rgba(80,120,180,0.1) 100%);
+  }
+  .tier-platinum .tier-name { color: #B8D4F5; }
+  .tier-platinum .tier-price { color: #B8D4F5; }
+  .tier-platinum .accent-bar { background: #B8D4F5; }
+
+  /* Gold */
+  .tier-gold {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(140,100,20,0.05) 100%);
+    border-color: rgba(201,168,76,0.35);
+  }
+  .tier-gold .tier-icon-col {
+    background: linear-gradient(180deg, rgba(201,168,76,0.2) 0%, rgba(140,100,20,0.1) 100%);
+  }
+  .tier-gold .tier-name { color: var(--gold-light); }
+  .tier-gold .tier-price { color: var(--gold); }
+  .tier-gold .accent-bar { background: var(--gold); }
+
+  /* Silver */
+  .tier-silver {
+    background: linear-gradient(135deg, rgba(180,190,200,0.12) 0%, rgba(100,110,120,0.05) 100%);
+    border-color: rgba(180,190,210,0.25);
+  }
+  .tier-silver .tier-icon-col {
+    background: linear-gradient(180deg, rgba(180,190,210,0.18) 0%, rgba(100,110,130,0.1) 100%);
+  }
+  .tier-silver .tier-name { color: #C8D4E0; }
+  .tier-silver .tier-price { color: #C8D4E0; }
+  .tier-silver .accent-bar { background: #C8D4E0; }
+
+  /* Bronze */
+  .tier-bronze {
+    background: linear-gradient(135deg, rgba(180,110,60,0.12) 0%, rgba(120,70,30,0.05) 100%);
+    border-color: rgba(200,140,80,0.25);
+  }
+  .tier-bronze .tier-icon-col {
+    background: linear-gradient(180deg, rgba(180,110,60,0.2) 0%, rgba(120,70,30,0.1) 100%);
+  }
+  .tier-bronze .tier-name { color: #D4956A; }
+  .tier-bronze .tier-price { color: #C07840; }
+  .tier-bronze .accent-bar { background: #C07840; }
+
+  .accent-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits {
+    position: relative;
+    z-index: 1;
+    margin: 0 40px 24px;
+    background: rgba(13,115,119,0.12);
+    border: 1px solid rgba(20,189,189,0.2);
+    padding: 20px 24px;
+  }
+
+  .benefits-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .benefits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.4;
+  }
+
+  .benefit-item::before {
+    content: '◆';
+    color: var(--teal-light);
+    font-size: 8px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .footer-left {
+    padding: 22px 28px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    background: rgba(13,115,119,0.1);
+  }
+
+  .footer-right {
+    padding: 22px 28px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .footer-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .footer-left .footer-heading { color: var(--teal-light); }
+  .footer-right .footer-heading { color: var(--gold); }
+
+  .contact-item {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .contact-item strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+  }
+
+  /* ===== MUNA BRAND BAR ===== */
+  .brand-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, #0D2B45 100%);
+    border-top: 2px solid var(--teal-light);
+  }
+
+  .brand-logo {
+    height: 48px;
+    max-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .brand-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+
+  .brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(20,189,189,0.4);
+  }
+
+  .brand-name span {
+    color: var(--teal-light);
+  }
+
+  /* QR code placeholder area */
+  .qr-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .qr-box {
+    width: 52px;
+    height: 52px;
+    background: white;
+    border: 2px solid var(--gold);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    padding: 4px;
+    gap: 1px;
+  }
+
+  .qr-cell {
+    background: #000;
+    border-radius: 1px;
+  }
+  .qr-cell.w {
+    background: transparent;
+  }
+
+  .qr-label {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .poster { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="geo-overlay"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="header-badge">Muslim Community Event</div>
+    <div class="event-title">MUNA's <span>Eid Reunion</span></div>
+    <div class="event-details">
+      <div class="detail-pill">
+        <span class="icon">📅</span>
+        <span>Saturday, 28th March 2026</span>
+      </div>
+      <div class="detail-pill">
+        <span class="icon">🕐</span>
+        <span>11:30 AM – 3:30 PM</span>
+      </div>
+      <div class="detail-pill">
+        <span class="icon">📍</span>
+        <span>Lucky Shoals Park</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION LABEL -->
+  <div class="section-label">
+    <h2>Sponsorship Opportunities</h2>
+    <div class="divider"><div class="diamond-ornament"></div></div>
+  </div>
+
+  <!-- TIERS -->
+  <div class="tiers">
+
+    <div class="tier tier-platinum">
+      <div class="accent-bar"></div>
+      <div class="tier-icon-col">💎</div>
+      <div class="tier-content">
+        <div class="tier-name">Platinum Partner</div>
+        <div class="tier-desc">As our lead partner, you will be the face of the Eid Reunion — maximum visibility across all channels.</div>
+      </div>
+      <div class="tier-price">$2,500</div>
+    </div>
+
+    <div class="tier tier-gold">
+      <div class="accent-bar"></div>
+      <div class="tier-icon-col">🏆</div>
+      <div class="tier-content">
+        <div class="tier-name">Gold Partner</div>
+        <div class="tier-desc">Connect with a sizable Muslim population and grow your brand in the community.</div>
+      </div>
+      <div class="tier-price">$1,000</div>
+    </div>
+
+    <div class="tier tier-silver">
+      <div class="accent-bar"></div>
+      <div class="tier-icon-col">⭐</div>
+      <div class="tier-content">
+        <div class="tier-name">Silver Partner</div>
+        <div class="tier-desc">Join the largest Muslim community event and meet your potential customers in person.</div>
+      </div>
+      <div class="tier-price">$500</div>
+    </div>
+
+    <div class="tier tier-bronze">
+      <div class="accent-bar"></div>
+      <div class="tier-icon-col">🌟</div>
+      <div class="tier-content">
+        <div class="tier-name">Bronze Partner</div>
+        <div class="tier-desc">Be part of a sadaqah — give back to the community while elevating your brand.</div>
+      </div>
+      <div class="tier-price">$300</div>
+    </div>
+
+  </div>
+
+  <!-- SPONSOR BENEFITS -->
+  <div class="benefits">
+    <div class="benefits-title">◆ &nbsp; What You Get as a Sponsor &nbsp; ◆</div>
+    <div class="benefits-list">
+      <div class="benefit-item">Set up a table outside the pavilion</div>
+      <div class="benefit-item">Display & distribute business information</div>
+      <div class="benefit-item">Set up one banner or pull-up banner</div>
+      <div class="benefit-item">Direct access to the Muslim community</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-heading">Contact Us</div>
+      <div class="contact-item"><strong>Abdullah Mamun</strong> · 404-704-7753</div>
+      <div class="contact-item"><strong>Mahbubul Islam</strong> · 404-516-7183</div>
+      <div class="contact-item"><strong>Rezaul Karim</strong> · 404-452-8322</div>
+      <div class="contact-item"><strong>Sazid Shovon</strong> · 570-417-4843</div>
+      <div class="contact-item" style="margin-top:8px; color: #14BDBD;">munaofficega@gmail.com</div>
+      <div class="contact-item">2187 Fellowship Rd, Tucker, GA 30084</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-heading">Sign Up Today</div>
+      <p style="font-size:11px; color:rgba(255,255,255,0.6); margin-bottom:14px; line-height:1.6;">Secure your sponsorship spot before they're gone. Scan the QR code or reach out directly to one of our contacts.</p>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="qr-area">
+          <!--
+            ================================================
+            TO USE YOUR OWN QR CODE:
+            Place your QR image (e.g. qr-code.png) in the
+            SAME folder as this HTML file, then change the
+            src below to match your filename.
+            Example: src="qr-code.png"
+            ================================================
+          -->
+          <img
+            src="sponsorqr.png"
+            alt="Sign Up QR Code"
+            style="width:80px; height:80px; object-fit:contain; border:2px solid #C9A84C; background:white; padding:4px; display:block;"
+            onerror="this.style.display='none'; document.getElementById('qr-fallback').style.display='flex';"
+          >
+          <div id="qr-fallback" style="display:none; width:80px; height:80px; border:2px dashed #C9A84C; background:rgba(201,168,76,0.07); align-items:center; justify-content:center; font-size:9px; color:#C9A84C; letter-spacing:1px; text-align:center; line-height:1.4; padding:6px;">QR CODE<br>HERE</div>
+          <div class="qr-label">Sign Up</div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.5); line-height:1.7;">
+          Or send email<br><span style="color:#14BDBD; font-weight:700;">munaofficega<br>@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND BAR -->
+  <div class="brand-bar">
+    <div class="brand-logo">
+      
+      <img src="logo.png" alt="MUNA Logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='inline';">
+      <span id="logo-fallback" style="font-size:26px; display:none;">🌙</span>
+    </div>
+    <div class="brand-name"><span>Muslim Ummah</span> of North America <span>(MUNA)</span></div>
+  </div>
+
+</div>
+
+
+</body>
+</html>
